@@ -4,7 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_call: # a release runs all of this first
+  workflow_call: # a release runs this first
+    inputs:
+      skip-macos:
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -49,8 +53,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macos-latest can wait in line for a Mac without ever getting one.
-        os: [ubuntu-22.04, windows-latest, macos-15]
+        # GitHub can take long to find a Mac, so a release can go without one.
+        os: ${{ fromJSON(inputs.skip-macos && '["ubuntu-22.04", "windows-latest"]' || '["ubuntu-22.04", "windows-latest", "macos-15"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
