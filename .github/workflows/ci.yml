@@ -66,7 +66,17 @@ jobs:
       - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-nextest
-      - run: cargo nextest run --workspace --all-features --locked --no-fail-fast --profile ci
+      - run: cargo nextest run --workspace --all-features --locked --no-fail-fast --profile ci 2>&1 | tee nextest.log
+        shell: bash # also stops at a failure on the left of the pipe
+      # Logs need an account; notes on the run do not.
+      - if: failure()
+        name: Say which tests failed
+        shell: bash
+        run: |
+          [ -f nextest.log ] || exit 0
+          said="$(grep -aE -A 5 'TRY [0-9]+ FAIL|FLAKY|panicked at|^error' nextest.log | head -c 3500 || true)"
+          said="${said//'%'/%25}"; said="${said//$'\r'/}"; said="${said//$'\n'/%0A}"
+          echo "::error title=Failed tests on ${{ runner.os }}::$said"
       - run: cargo test --doc --workspace --locked
 
   msrv:

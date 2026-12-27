@@ -65,7 +65,8 @@ type OpenBy = std::collections::HashMap<(u64, u128), String>;
 
 /// Files other programs have open.
 ///
-/// On Linux this is a snapshot of `/proc`, refreshed every couple of seconds.
+/// On Linux this is a snapshot of `/proc`, refreshed every couple of seconds and
+/// before any file is said to be in use.
 /// On Windows each file is tested just before its move. macOS has no cheap
 /// equivalent; a rename there does not disturb a program that has the file open.
 #[derive(Default)]
@@ -78,18 +79,20 @@ impl OpenFiles {
     #[cfg(target_os = "linux")]
     pub(crate) fn user_of(&mut self, _path: &Path, stat: &Stat) -> Option<SkipReason> {
         use std::time::{Duration, Instant};
-        if self
-            .snapshot
-            .as_ref()
-            .is_none_or(|(at, _)| at.elapsed() > Duration::from_secs(2))
+        let id = (stat.dev, stat.fp.id);
+        if let Some((at, open)) = &self.snapshot
+            && at.elapsed() <= Duration::from_secs(2)
+            && !open.contains_key(&id)
         {
-            self.snapshot = Some((Instant::now(), open_files()));
+            return None;
         }
-        let (_, open) = self.snapshot.as_ref()?;
-        open.get(&(stat.dev, stat.fp.id))
-            .map(|app| SkipReason::InUse {
-                app: Some(app.clone()),
-            })
+        // Never say yes from an old snapshot: the file that was open may be
+        // gone, and its ID given to this one. The caller holds this file, so
+        // its ID cannot change hands during a new look.
+        let (_, open) = self.snapshot.insert((Instant::now(), open_files()));
+        open.get(&id).map(|app| SkipReason::InUse {
+            app: Some(app.clone()),
+        })
     }
 
     #[cfg(windows)]
@@ -192,4 +195,23 @@ pub(crate) fn first_line_is(path: &Path, signature: &str) -> bool {
         && start
             .strip_prefix(signature.as_bytes())
             .is_some_and(|rest| matches!(rest.first(), None | Some(b'\n' | b'\r')))
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod tests {
+    use super::*;
+
+    /// ext4 gives the ID of a deleted file to the next new one, so what was
+    /// open a moment ago says nothing certain about the file there now.
+    #[test]
+    fn a_file_with_the_id_of_one_that_was_open_is_not_in_use() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = tori_fixtures::put(dir.path(), "a.pdf", "a");
+        let stat = stat(&path).unwrap();
+        let gone = OpenBy::from([((stat.dev, stat.fp.id), "editor".into())]);
+        let mut open = OpenFiles {
+            snapshot: Some((std::time::Instant::now(), gone)),
+        };
+        assert_eq!(open.user_of(&path, &stat), None);
+    }
 }
