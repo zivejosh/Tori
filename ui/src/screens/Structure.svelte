@@ -6,6 +6,7 @@
   import Dialog from "../lib/Dialog.svelte";
   import FolderIcon from "../lib/FolderIcon.svelte";
   import { structureName, t, type Key } from "../lib/i18n";
+  import { language } from "../lib/language";
   import NextButton from "../lib/NextButton.svelte";
   import { fits, freeName } from "../lib/structure";
   import { tree } from "../lib/tree";
@@ -37,7 +38,7 @@
   let deleting = $state<PresetInfo | null>(null);
 
   const place = (name: Place) => places.find((p) => p.place === name)?.label ?? t(`place.${name}`);
-  const list = new Intl.ListFormat(navigator.language, { type: "conjunction" });
+  const list = new Intl.ListFormat(language, { type: "conjunction" });
   const title = (p: PresetInfo) => structureName(p.id, presets);
 
   function shape(p: PresetInfo) {

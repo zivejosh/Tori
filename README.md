@@ -8,7 +8,20 @@ It does two things to your disk: it creates folders, and it moves files into the
 
 > **Early draft.** Used by hand on Linux only. Have a backup before you use it on files you care about. See [docs/STATUS.md](docs/STATUS.md).
 
-## Run the app
+## Download
+
+Get the newest version from the [Releases page](https://github.com/zivejosh/Tori/releases).
+
+| Your computer | File to download | To install |
+| --- | --- | --- |
+| Windows 10 or 11 | `-setup.exe` | Open it. |
+| Ubuntu, Debian, Linux Mint | `.deb` | `sudo apt install ./Tori_*.deb` |
+| Fedora | `.rpm` | `sudo dnf install ./Tori-*.rpm` |
+| Another Linux | `.AppImage` | `chmod +x Tori_*.AppImage`, then open it. |
+
+Windows will probably warn that the publisher is unknown, because the beta is not signed. If you got the file from the page above, choose **More info**, then **Run anyway**. There is no Mac version yet.
+
+## Run the app from its code
 
 You need Rust through [rustup](https://rustup.rs) (or Rust 1.100 or later), Node 22 or later, and [Tauri's system packages](https://v2.tauri.app/start/prerequisites/).
 

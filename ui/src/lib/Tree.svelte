@@ -2,12 +2,13 @@
   // A read-only folder tree. Arrow keys move through it, as in a file manager.
   import FolderIcon from "./FolderIcon.svelte";
   import { t } from "./i18n";
+  import { language } from "./language";
   import type { Node } from "./tree";
 
   let { nodes, label }: { nodes: Node[]; label: string } = $props();
   let current = $state(0);
   let list: HTMLUListElement;
-  const number = new Intl.NumberFormat(navigator.language);
+  const number = new Intl.NumberFormat(language);
 
   function parent(index: number): number {
     const depth = nodes[index]?.depth ?? 0;

@@ -2,6 +2,7 @@
   import type { PresetInfo } from "../lib/bindings/PresetInfo";
   import type { Run } from "../lib/bindings/Run";
   import { structureName, t } from "../lib/i18n";
+  import { language } from "../lib/language";
 
   interface Props {
     runs: Run[];
@@ -10,7 +11,7 @@
     onclose: () => void;
   }
   let { runs, presets, onopen, onclose }: Props = $props();
-  const date = new Intl.DateTimeFormat(navigator.language, { dateStyle: "medium", timeStyle: "short" });
+  const date = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" });
 </script>
 
 <section class="screen">

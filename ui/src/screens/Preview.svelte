@@ -11,6 +11,7 @@
   import Dialog from "../lib/Dialog.svelte";
   import FolderIcon from "../lib/FolderIcon.svelte";
   import { hint, signal, skipped, t } from "../lib/i18n";
+  import { language } from "../lib/language";
   import NextButton from "../lib/NextButton.svelte";
   import Rows from "../lib/Rows.svelte";
   import Select from "../lib/Select.svelte";
@@ -31,7 +32,7 @@
   let { plan, request, unticked, places, firstRun, busy, onreplan, onback, ongo, onerror }: Props = $props();
 
   const counts = $derived(tally(plan, unticked));
-  const number = new Intl.NumberFormat(navigator.language);
+  const number = new Intl.NumberFormat(language);
   const skipCount = $derived(plan.skips.reduce((sum, s) => sum + s.count, 0));
 
   type Ask =

@@ -6,6 +6,7 @@ import type { PlanView } from "./bindings/PlanView";
 import type { PresetInfo } from "./bindings/PresetInfo";
 import { MAX_CHIPS, pickChips } from "./flight";
 import { hint, signal, skipped, t, why } from "./i18n";
+import { usable } from "./language";
 import { find, step } from "./menu";
 import { excluded, groupKey, nothingUnticked, tally } from "./selection";
 import { blankCard, freeName, isReady, toCard, toFolder } from "./structure";
@@ -20,6 +21,12 @@ function codes(name: string): string[] {
   expect(variants.length).toBeGreaterThan(3);
   return variants.map((v) => v[0]!.toLowerCase() + v.slice(1));
 }
+
+test("a computer with no language set still gets a window", () => {
+  // Linux calls that language "C", and Intl throws on it.
+  for (const tag of ["C", "", "en_US"]) expect(usable(tag), tag).toBe("en");
+  expect(usable("de-AT")).toBe("de-AT");
+});
 
 test("everything the engine can say has a text", () => {
   for (const code of codes("SkipReason")) expect(skipped({ code }), code).toBeTruthy();

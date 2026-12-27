@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com).
 
 ## Unreleased
 
+## 0.1.0 (beta)
+
+The first version to download, for Windows and Linux.
+
 ### Added
 
 - Command line tool: preview, tidy, undo, history.
@@ -21,3 +25,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com).
 
 - A move is recorded as done only once it would survive a power cut.
 - A file replaced by another one between the preview and the move is left alone, even if both have the same size.
+- The app opens on a computer with no language set. Its window used to stay hidden.
+- On Linux, a new file is no longer taken for one that another program had open a moment ago.
+- The list of what is inside a folder is in order, whatever kind of disk it is on.

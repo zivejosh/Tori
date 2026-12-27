@@ -1,5 +1,6 @@
 import type { PresetInfo } from "./bindings/PresetInfo";
 import en from "../locales/en.json";
+import { language } from "./language";
 
 /** Reasons, signals and outcomes: a code plus details to fill in the text. */
 type Coded = { code: string; [detail: string]: unknown };
@@ -10,9 +11,9 @@ type Params = Record<string, unknown>;
 // Add a language by adding its file here.
 const languages: Record<string, Partial<Record<Key, string>>> = { en };
 
-const locale = languages[navigator.language] ? navigator.language : navigator.language.split("-")[0]!;
+const locale = languages[language] ? language : language.split("-")[0]!;
 const texts = languages[locale] ?? en;
-const numbers = new Intl.NumberFormat(navigator.language);
+const numbers = new Intl.NumberFormat(language);
 const plurals = new Intl.PluralRules(languages[locale] ? locale : "en");
 
 /**
@@ -45,7 +46,7 @@ export function structureName(id: string, all: PresetInfo[]): string {
 export function why(reason: Coded): string {
   if (reason.code === "taken") {
     const date = new Date(Number(reason.year), Number(reason.month) - 1);
-    const month = date.toLocaleDateString(navigator.language, { month: "long", year: "numeric" });
+    const month = date.toLocaleDateString(language, { month: "long", year: "numeric" });
     return t("why.taken", { month });
   }
   if (reason.code === "unit") {

@@ -8,22 +8,20 @@ This is a first draft of Phase 0 (engine and command line) and Phase 1 (desktop 
 
 | | Linux | Windows | macOS |
 | --- | --- | --- | --- |
-| Engine and app compile | Yes | Type-checked only | Type-checked only |
-| Engine tests | Pass | Not run | Not run |
+| Engine and app compile | Yes | Yes | Yes |
+| Engine tests | Pass | Pass | Pass |
 | 100,000 files tidied and undone, contents unchanged | Pass | Not run | Not run |
-| Crash at every step, and crash again while recovering | Pass | Not run | Not run |
-| Program killed at random moments | Pass | Not run | Not run |
+| Crash at every step, and crash again while recovering | Pass | Pass | Pass |
+| Program killed at random moments | Pass | Pass | Pass |
 | Power cut during a run (virtual machine, ext4) | Pass, 24 of 24 | Not run | Not run |
 | FAT32, exFAT and NTFS drives | Pass | Not run | Not run |
-| App used by hand, on fake files | Yes | Not built | Not built |
+| App used by hand, on fake files | Yes | Not yet | Not yet |
 
-"Type-checked" means the compiler accepts the Rust code for that system. Nothing has been linked or started there.
-
-The workflows for CI, nightly tests and releases have been checked for mistakes with a linter, but have never run. No installer has been built.
+The tests on Windows and macOS run on GitHub. The release workflow installs the app on Windows and Ubuntu and checks that it opens, but nobody has used it by hand on Windows or macOS.
 
 ## Phase 1 features left out or different
 
-- **Signed builds.** They need paid accounts. See [RELEASING.md](RELEASING.md).
+- **Signed builds,** and any build for macOS. They need paid accounts. See [RELEASING.md](RELEASING.md).
 - **Saved web pages** stay where they are. The plan would move the page and its `_files` folder together, but those are two moves, and stopping between them would break the page.
 - **Links with a relative target** stay where they are, because moving them breaks them.
 - **Undo leaves empty folders behind.** The plan says Tori never deletes, so it does not remove folders it made.
