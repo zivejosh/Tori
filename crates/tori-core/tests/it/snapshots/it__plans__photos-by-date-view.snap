@@ -43,8 +43,8 @@ units:
       code: mixed
     files: 2
     inside:
-      - week 2.pdf
       - week 1.pdf
+      - week 2.pdf
     moveId: ~
   - path: "[path]"
     label: Stuff to sort/Client work
@@ -119,8 +119,8 @@ units:
       code: mixed
     files: 2
     inside:
-      - two.jpg
       - one.pdf
+      - two.jpg
     moveId: ~
   - path: "[path]"
     label: Stuff to sort/cache
@@ -157,8 +157,8 @@ units:
     files: 0
     inside:
       - ".git"
-      - logo.png
       - index.html
+      - logo.png
     moveId: ~
   - path: "[path]"
     label: Stuff to sort/photos
@@ -171,8 +171,8 @@ units:
       code: mixed
     files: 2
     inside:
-      - b.jpg
       - a.jpg
+      - b.jpg
     moveId: ~
 skips:
   - reason:

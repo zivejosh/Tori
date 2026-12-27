@@ -18,7 +18,8 @@ impl Lab {
         let dir = tempfile::tempdir().unwrap();
         let root = dir.path().join("Stuff to sort");
         std::fs::create_dir(&root).unwrap();
-        let root = root.canonicalize().unwrap();
+        // Spelled as Tori spells it: on Windows, std's answer starts with `\\?\`.
+        let root = dunce::canonicalize(root).unwrap();
         Lab { dir, root }
     }
 

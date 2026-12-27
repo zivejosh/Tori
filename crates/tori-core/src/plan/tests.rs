@@ -73,8 +73,14 @@ fn name() -> impl Strategy<Value = String> {
         "\\PC{1,90}",
         "[a-z]{200,250}",
     ];
+    // What separates folders or drives cannot be in the name of a real file.
+    let never: &[char] = if cfg!(windows) {
+        &['/', '\0', '\\', ':']
+    } else {
+        &['/', '\0']
+    };
     (stem, "(\\.(pdf|PDF|jpg|zip|tar\\.gz|zzz))?")
-        .prop_map(|(s, e)| format!("{s}{e}").replace(['/', '\0'], "_"))
+        .prop_map(move |(s, e)| format!("{s}{e}").replace(never, "_"))
         .prop_filter("not a name", |n| n != "." && n != "..")
 }
 

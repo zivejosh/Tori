@@ -148,6 +148,11 @@ impl Names {
                 Err(_) => names.unreadable.push(child.path()),
             }
         }
+        // Each disk lists a folder in its own order. What people are shown
+        // should not depend on that.
+        names.files.sort_unstable();
+        names.dirs.sort_unstable();
+        names.unreadable.sort_unstable();
         Ok(names)
     }
 

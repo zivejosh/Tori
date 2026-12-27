@@ -5,6 +5,7 @@ extend-exclude = [
   "*.svg",
   "ui/src/lib/bindings/",
   "crates/tori-core/proptest-regressions/",
+  "fuzz/corpus/",
   "supply-chain/",
 ]
 
