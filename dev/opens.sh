@@ -5,15 +5,20 @@
 #   dev/opens.sh tori-desktop
 #
 # Needs xvfb and xdotool. Tori gets an empty home folder, so nothing of yours
-# is touched.
+# is touched. It cannot reach desktop or system services either: without a
+# screen, as on GitHub's machines, some of them hang, and Tori waits for them.
 set -euo pipefail
 home="$(mktemp -d)"
-export home APPIMAGE_EXTRACT_AND_RUN=1
+mkdir -m 700 "$home/run"
 # Tori's helpers may still be closing and writing; what is left is in /tmp.
-trap 'rm -rf "$home" 2> /dev/null || true' EXIT
+trap 'rm -rf --one-file-system "$home" 2> /dev/null || true' EXIT
 # shellcheck disable=SC2016 # the inner shell expands these
-xvfb-run -a bash -c '
-  HOME="$home" XDG_DATA_HOME="$home/data" XDG_CONFIG_HOME="$home/config" XDG_CACHE_HOME="$home/cache" "$1" &
+env DBUS_SESSION_BUS_ADDRESS=disabled: DBUS_SYSTEM_BUS_ADDRESS=disabled: \
+  APPIMAGE_EXTRACT_AND_RUN=1 \
+  HOME="$home" XDG_DATA_HOME="$home/data" XDG_CONFIG_HOME="$home/config" \
+  XDG_CACHE_HOME="$home/cache" XDG_RUNTIME_DIR="$home/run" \
+  xvfb-run -a bash -c '
+  "$1" &
   app=$!
   for _ in $(seq 60); do
     kill -0 $app || { echo "$1 closed by itself"; exit 1; }
