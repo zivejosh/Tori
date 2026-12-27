@@ -1,0 +1,359 @@
+/*
+ * Material 3 surfaces with soft, moulded shapes. Areas are told apart only by
+ * the tone of their fill: no outlines and no shadows. One accent.
+ */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #ffffff;
+  --well: #faf7f9;
+  --sheet: #f6f1f5;
+  /* Things to press or fill in. */
+  --tone: #e9e1e7;
+  /* Ticks and dots that are off, and empty folders. */
+  --mark: #978b94;
+  --empty: #d6cad3;
+  /* A menu floats over everything, so it needs a tone of its own. */
+  --menu: #f3d3e4;
+  --ink: #1c1a1d;
+  --quiet: #5f5962;
+  --move: #a00366;
+  --move-soft: #fbdcec;
+  --move-ink: #a00366;
+  --on-move: #ffffff;
+  --focus: #a00366;
+  --skip: #774800;
+  --skip-soft: #ffe7b3;
+  --error: #a8201a;
+  --error-soft: #ffe1dd;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0a0a0b;
+  --well: #101012;
+  --sheet: #161618;
+  --tone: #252529;
+  --mark: #6a6a73;
+  --empty: #3b3b42;
+  --menu: #2f2f35;
+  --ink: #f3f2f4;
+  --quiet: #a9a7ae;
+  --move: #a00366;
+  --move-soft: #3f0a2a;
+  /* The accent is too dark to read as text on black. */
+  --move-ink: #f3f2f4;
+  --on-move: #ffffff;
+  --focus: #f3f2f4;
+  --skip: #ffd27d;
+  --skip-soft: #3d2d0c;
+  --error: #ffb3aa;
+  --error-soft: #45150f;
+}
+:root {
+  /* Goes a little too far, then settles. */
+  --spring: linear(0, 0.36 12%, 0.82 25%, 1.06 38%, 1.09 46%, 1.03 62%, 0.99 78%, 1);
+  --display: "Gabarito Variable", system-ui, sans-serif;
+  font:
+    400 15px/1.5 system-ui,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--ground);
+  color: var(--ink);
+}
+/* Only what is inside a screen scrolls, never the window itself. */
+html,
+body,
+#app {
+  overflow: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  text-wrap: balance;
+}
+h1 {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+summary {
+  width: fit-content;
+  border-radius: 6px;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+/* With the mouse, only fields being typed in are ringed. See lib/input.ts. */
+:root[data-input="pointer"] :is(button, summary, [type="checkbox"], [type="radio"]):focus-visible,
+:root[data-input="pointer"] label:has(:focus-visible),
+:root[data-input="pointer"] div:has(> label > [type="radio"]:focus-visible) {
+  outline: none;
+}
+
+/* Ticks and dots */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mark);
+  cursor: pointer;
+}
+input[type="radio"] {
+  border-radius: 50%;
+}
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline-offset: 3px;
+}
+input[type="checkbox"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--on-move);
+  clip-path: polygon(12% 46%, 0 60%, 40% 98%, 100% 20%, 86% 7%, 38% 70%);
+  transform: scale(0);
+}
+input[type="radio"]::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--on-move);
+  transform: scale(0);
+}
+input:checked {
+  background: var(--move);
+}
+input:checked::before {
+  transform: scale(1);
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--tone);
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}
+::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+input:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Buttons are pills that firm up and give a little when pressed. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 23px;
+  background: var(--tone);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 160ms,
+    border-radius 160ms,
+    background 160ms;
+}
+.button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tone) 90%, var(--ink));
+}
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+  border-radius: 14px;
+}
+.button:disabled {
+  background: var(--sheet);
+  color: var(--quiet);
+  cursor: default;
+}
+.button.primary:not(:disabled) {
+  background: var(--move);
+  color: var(--on-move);
+}
+.button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--move) 88%, white);
+}
+.button.big {
+  min-height: 60px;
+  padding: 10px 32px;
+  border-radius: 30px;
+  font-size: 20px;
+}
+.button.big:active:not(:disabled) {
+  border-radius: 20px;
+}
+.button.small {
+  min-height: 38px;
+  padding: 4px 16px;
+  border-radius: 19px;
+  font-size: 15px;
+}
+.link {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--move-ink);
+  font-weight: 600;
+  text-decoration: underline 2px var(--move);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.link:disabled {
+  color: var(--quiet);
+  cursor: default;
+}
+
+/* A sheet holds things to read. */
+.sheet {
+  border: 0;
+  border-radius: 28px;
+  background: var(--sheet);
+  overflow: hidden;
+}
+.quiet {
+  color: var(--quiet);
+}
+.number {
+  font-variant-numeric: tabular-nums;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.notice {
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: var(--skip-soft);
+}
+
+progress {
+  appearance: none;
+  width: 140px;
+  height: 14px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--tone);
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+progress::-webkit-progress-value {
+  border-radius: 12px;
+  background: var(--move);
+}
+progress:indeterminate {
+  background: repeating-linear-gradient(-45deg, var(--move) 0 10px, var(--move-soft) 10px 20px);
+}
+
+/* Every screen: something that scrolls, and a bar with what to do next. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 26px 36px 36px;
+}
+.lead {
+  max-width: 62ch;
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--quiet);
+}
+.lead + .notice {
+  margin-top: 20px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 36px 18px;
+  background: var(--well);
+}
+.actions .gap {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

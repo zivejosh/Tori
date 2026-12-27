@@ -1,0 +1,11 @@
+[package]
+name = "tori-fixtures"
+description = "Builds fake folder trees for testing Tori"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,20 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+
+# Tori only creates folders and moves files. These calls overwrite, edit or
+# delete, so using one is a build error. tori_sys::rename_noreplace is the only
+# way to move a file, and crates/tori-core/src/exec is the only caller.
+disallowed-methods = [
+  { path = "std::fs::rename", reason = "overwrites the destination", replacement = "tori_sys::rename_noreplace" },
+  { path = "std::fs::remove_file", reason = "Tori never deletes" },
+  { path = "std::fs::remove_dir", reason = "Tori never deletes" },
+  { path = "std::fs::remove_dir_all", reason = "never" },
+  { path = "std::fs::copy", reason = "overwrites the destination" },
+  { path = "std::fs::write", reason = "truncates" },
+  { path = "std::fs::File::create", reason = "truncates; use OpenOptions::create_new" },
+  { path = "std::fs::OpenOptions::write", reason = "Tori opens the user's files read-only" },
+  { path = "std::fs::OpenOptions::append", reason = "Tori opens the user's files read-only" },
+  { path = "std::fs::OpenOptions::truncate", reason = "Tori opens the user's files read-only" },
+]

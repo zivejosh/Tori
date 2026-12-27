@@ -1,0 +1,20 @@
+---
+source: crates/tori-core/tests/it/plans.rs
+expression: "(skips, units)"
+---
+- - ".hidden: hidden files are left alone"
+  - "Recipe.html: it is a saved web page and needs the folder next to it"
+  - "just-saved.docx: it changed in the last few minutes"
+  - "loop: it changed in the last few minutes"
+  - "movie.mp4.part: it is still downloading"
+  - "relative-link: it changed in the last few minutes"
+- - "Biology 101: looks like a folder you made; Moves { to: \"Stuff to sort/Documents\" }"
+  - "Client work: looks like a folder you made; Mixed"
+  - "Library.photoslibrary: your computer treats it as a single document or app; Stays"
+  - "Old Game: looks like an installed app or game; Stays"
+  - "Recipe_files: belongs to the saved web page Recipe.html; Stays"
+  - "Stuff: looks like a folder you made; Mixed"
+  - "cache: holds an app's temporary data; Stays"
+  - "env: is a Python environment; Stays"
+  - "my-site: looks like a coding project (has .git); Stays"
+  - "photos: looks unzipped from photos.zip, which is right next to it; Moves { to: \"Stuff to sort/Images\" }"

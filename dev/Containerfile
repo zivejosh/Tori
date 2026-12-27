@@ -1,0 +1,12 @@
+# Everything needed to build and test Tori, without installing it on the host.
+# See dev/run.sh.
+FROM registry.fedoraproject.org/fedora:44
+RUN dnf -y install --setopt=install_weak_deps=False \
+      rust cargo clippy rustfmt gcc gcc-c++ make pkgconf-pkg-config \
+      nodejs npm git file patchelf which findutils procps-ng \
+      webkit2gtk4.1-devel gtk3-devel libsoup3-devel openssl-devel librsvg2-devel \
+      libappindicator-gtk3-devel \
+      xorg-x11-server-Xvfb xdotool ImageMagick chromium-headless \
+      dejavu-sans-fonts google-noto-sans-fonts dbus-daemon adwaita-icon-theme rpm-build \
+    && dnf clean all
+WORKDIR /work

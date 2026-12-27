@@ -1,0 +1,208 @@
+---
+source: crates/tori-core/tests/it/plans.rs
+expression: "PlanView::new(&plan)"
+---
+id: "[id]"
+preset: photos-by-date
+total: 5
+renamed: 0
+alreadyInPlace: 0
+groups:
+  - to: Stuff to sort/Pictures/2025/2025-11
+    rule: By month
+    count: 5
+    bytes: 81
+    samples:
+      - deep.jpg
+      - PHOTO.JPEG
+      - mystery
+      - photo.jpg
+      - 🎉 party 🎉.png
+sources:
+  - label: Stuff to sort
+    count: 4
+  - label: Stuff to sort/New folder/Untitled folder
+    count: 1
+flows:
+  - from: Stuff to sort
+    to: Stuff to sort/Pictures/2025/2025-11
+    rule: By month
+    count: 4
+  - from: Stuff to sort/New folder/Untitled folder
+    to: Stuff to sort/Pictures/2025/2025-11
+    rule: By month
+    count: 1
+units:
+  - path: "[path]"
+    label: Stuff to sort/Biology 101
+    name: Biology 101
+    level: 4
+    signal:
+      code: userFolder
+    outcome:
+      code: mixed
+    files: 2
+    inside:
+      - week 2.pdf
+      - week 1.pdf
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Client work
+    name: Client work
+    level: 4
+    signal:
+      code: userFolder
+    outcome:
+      code: mixed
+    files: 2
+    inside:
+      - app
+      - brief.pdf
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Documents
+    name: Documents
+    level: 4
+    signal:
+      code: userFolder
+    outcome:
+      code: mixed
+    files: 1
+    inside:
+      - Resume.pdf
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Library.photoslibrary
+    name: Library.photoslibrary
+    level: 1
+    signal:
+      code: package
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - database
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Old Game
+    name: Old Game
+    level: 2
+    signal:
+      code: appInstall
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - engine.dll
+      - game.exe
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Recipe_files
+    name: Recipe_files
+    level: 3
+    signal:
+      code: savedPage
+      page: Recipe.html
+    outcome:
+      code: stays
+    files: 1
+    inside:
+      - style.css
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Stuff
+    name: Stuff
+    level: 4
+    signal:
+      code: userFolder
+    outcome:
+      code: mixed
+    files: 2
+    inside:
+      - two.jpg
+      - one.pdf
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/cache
+    name: cache
+    level: 1
+    signal:
+      code: cache
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - CACHEDIR.TAG
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/env
+    name: env
+    level: 1
+    signal:
+      code: venv
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - pyvenv.cfg
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/my-site
+    name: my-site
+    level: 1
+    signal:
+      code: git
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - ".git"
+      - logo.png
+      - index.html
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/photos
+    name: photos
+    level: 3
+    signal:
+      code: archive
+      archive: photos.zip
+    outcome:
+      code: mixed
+    files: 2
+    inside:
+      - b.jpg
+      - a.jpg
+    moveId: ~
+skips:
+  - reason:
+      code: notThisPreset
+    count: 20
+    samples:
+      - CON.txt
+      - scan.pdf
+      - Report.pdf
+      - Resume.pdf
+      - backup.tar.gz
+  - reason:
+      code: justChanged
+    count: 3
+    samples:
+      - just-saved.docx
+      - loop
+      - relative-link
+  - reason:
+      code: hidden
+    count: 1
+    samples:
+      - ".hidden"
+  - reason:
+      code: savedPage
+    count: 1
+    samples:
+      - Recipe.html
+  - reason:
+      code: downloading
+    count: 1
+    samples:
+      - movie.mp4.part

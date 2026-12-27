@@ -1,0 +1,17 @@
+name: New structure
+description: A set of folders that would suit other people too
+labels: [structure]
+body:
+  - type: input
+    id: who
+    attributes:
+      label: Who is it for?
+    validations:
+      required: true
+  - type: textarea
+    id: folders
+    attributes:
+      label: Which folders, and what goes in each?
+      description: A list is fine. If you know the format, paste a file; docs/preset-format.md describes it.
+    validations:
+      required: true

@@ -1,0 +1,87 @@
+# Too slow, or too particular, for every pull request.
+name: Nightly
+on:
+  schedule:
+    - cron: "17 3 * * *"
+    - cron: "43 5 * * 0" # weekly, for the mutants
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  drives:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: FAT32, make: mkfs.vfat -F 32, mount: "-t vfat -o loop,uid=1001,gid=1001" }
+          - { kind: exFAT, make: mkfs.exfat, mount: "-t exfat -o loop,uid=1001,gid=1001" }
+          - { kind: NTFS, make: mkfs.ntfs -Q -F, mount: "-t ntfs3 -o loop,uid=1001,gid=1001" }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y dosfstools exfatprogs ntfs-3g "linux-modules-extra-$(uname -r)"
+      - name: Make and mount a ${{ matrix.kind }} drive
+        run: |
+          truncate -s 512M /tmp/drive.img
+          ${{ matrix.make }} /tmp/drive.img
+          sudo mkdir -p /mnt/drive
+          sudo mount ${{ matrix.mount }} /tmp/drive.img /mnt/drive
+      - run: rustup toolchain install
+      - run: TORI_DRIVE=/mnt/drive cargo test -p tori-core --locked --test it drives -- --ignored
+
+  crashes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - name: Many random runs, crashes and undos
+        run: cargo test -p tori-core --locked --features failpoints --test failpoints
+        env:
+          PROPTEST_CASES: 5000
+      - run: cargo test -p tori-core --locked --lib plan
+        env:
+          PROPTEST_CASES: 20000
+      - if: runner.os != 'Windows' # the temporary folder there is off limits in a release build
+        name: 100,000 files there and back
+        run: cargo test --release -p tori-core --locked --test it gate -- --ignored --nocapture
+
+  fuzz:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [structure, template]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install nightly --profile minimal
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
+        with:
+          tool: cargo-fuzz
+      - run: cargo +nightly fuzz run ${{ matrix.target }} -- -max_total_time=300
+
+  mutants:
+    # Breaks the code on purpose and checks that a test notices.
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 5 * * 0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
+        with:
+          tool: cargo-mutants,cargo-nextest
+      - run: rustup toolchain install
+      - run: cargo mutants --test-tool=nextest -p tori-core --features failpoints -f 'crates/tori-core/src/exec/*.rs' -f crates/tori-core/src/journal.rs -f crates/tori-core/src/undo.rs

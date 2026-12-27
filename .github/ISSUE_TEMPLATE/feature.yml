@@ -1,0 +1,16 @@
+name: Idea
+description: Something Tori should do
+labels: [idea]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to do?
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today?
+    validations:
+      required: true

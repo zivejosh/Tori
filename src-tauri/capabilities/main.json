@@ -1,0 +1,24 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Everything the UI may do. It has no file access of its own.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-show",
+    "allow-start",
+    "allow-plan",
+    "allow-plan-rows",
+    "allow-execute",
+    "allow-pause",
+    "allow-cancel",
+    "allow-undo",
+    "allow-history",
+    "allow-run-summary",
+    "allow-run-rows",
+    "allow-keep-together",
+    "allow-save-settings",
+    "allow-try-structure",
+    "allow-save-structure",
+    "allow-delete-structure"
+  ]
+}

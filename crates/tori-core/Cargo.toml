@@ -1,0 +1,59 @@
+[package]
+name = "tori-core"
+description = "The Tori engine: scan, classify, plan, move, undo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Places where a test can pull the plug. Compiles to nothing when off.
+failpoints = ["dep:fail", "fail/failpoints"]
+# Writes ui/src/lib/bindings; see `npm run bindings`.
+ts = ["dep:ts-rs"]
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3.workspace = true
+dirs.workspace = true
+dunce.workspace = true
+fail = { workspace = true, optional = true }
+infer.workspace = true
+jiff.workspace = true
+kamadak-exif.workspace = true
+rayon.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+tori-sys.workspace = true
+tracing.workspace = true
+ts-rs = { workspace = true, optional = true }
+unicode-normalization.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit.workspace = true
+objc2-foundation.workspace = true
+xattr.workspace = true
+
+[dev-dependencies]
+fail.workspace = true
+dhat.workspace = true
+divan.workspace = true
+insta.workspace = true
+proptest.workspace = true
+proptest-state-machine.workspace = true
+tempfile.workspace = true
+tori-fixtures.workspace = true
+
+[[test]]
+name = "failpoints"
+required-features = ["failpoints"]
+
+[[bench]]
+name = "engine"
+harness = false

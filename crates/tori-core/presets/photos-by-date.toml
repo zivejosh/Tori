@@ -1,0 +1,21 @@
+schema_version = 1
+id = "photos-by-date"
+name = "Photos by date"
+description = "Puts photos in a folder per month. Good for phone and camera imports."
+only_kinds = ["image"]
+
+[[folder]]
+name = "By month"
+to = "{pictures}/{year}/{year}-{month}"
+otherwise = "Pictures/{year}/{year}-{month}"
+when = { kind = ["image"], has_date = true }
+
+[[folder]]
+name = "No date"
+to = "{pictures}/No date"
+otherwise = "Pictures/No date"
+when = { kind = ["image"] }
+
+[unsorted]
+to = "{pictures}/Unsorted"
+otherwise = "Pictures/Unsorted"

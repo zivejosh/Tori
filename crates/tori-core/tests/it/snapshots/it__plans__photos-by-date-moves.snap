@@ -1,0 +1,9 @@
+---
+source: crates/tori-core/tests/it/plans.rs
+expression: moves
+---
+- New folder/Untitled folder/deep.jpg → Pictures/2025/2025-11/deep.jpg (it is a photo from 2025-11)
+- PHOTO.JPEG → Pictures/2025/2025-11/PHOTO.JPEG (it is a photo from 2025-11)
+- mystery → Pictures/2025/2025-11/mystery (it is a photo from 2025-11)
+- photo.jpg → Pictures/2025/2025-11/photo.jpg (it is a photo from 2025-11)
+- 🎉 party 🎉.png → Pictures/2025/2025-11/🎉 party 🎉.png (it is a photo from 2025-11)

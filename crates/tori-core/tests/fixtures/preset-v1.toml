@@ -1,0 +1,27 @@
+# Every field version 1 has. Never edit this file: it stands for the ones people
+# already have.
+schema_version = 1
+id = "every-field"
+name = "Every field"
+description = "For testing."
+applies_to = ["downloads", "documents"]
+only_kinds = ["document", "image"]
+
+[[folder]]
+name = "Big"
+to = "{documents}/Big/{ext}"
+otherwise = "Big"
+when = { kind = ["document"], extension = ["pdf"], name_contains = ["scan"], came_from = ["downloads"], bigger_than_mb = 5, older_than_days = 30 }
+
+[[folder]]
+name = "School"
+to = "{documents}/School"
+otherwise = "School"
+when = { taken_in = [2024], has_date = true }
+
+[unsorted]
+to = "{downloads}/Unsorted"
+otherwise = "Unsorted"
+
+[units]
+document = "School"

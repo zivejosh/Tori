@@ -1,0 +1,9 @@
+# In a program that must not lose files, a test that sometimes fails usually
+# means a real race. Retry to learn that it is flaky, but still fail.
+[profile.default]
+retries = 0
+
+[profile.ci]
+retries = 2
+flaky-result = "fail"
+fail-fast = false

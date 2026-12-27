@@ -1,0 +1,31 @@
+[package]
+name = "tori-desktop"
+description = "The Tori desktop app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "tori_app"
+
+[lints]
+workspace = true
+
+[features]
+# Writes the TypeScript types in ui/src/lib/bindings. See CONTRIBUTING.md.
+ts = ["dep:ts-rs", "tori-core/ts"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+serde.workspace = true
+tauri.workspace = true
+tori-core.workspace = true
+# The feature applies to the whole program: per-file events are left out.
+tracing = { workspace = true, features = ["release_max_level_debug"] }
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+ts-rs = { workspace = true, optional = true }

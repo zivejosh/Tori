@@ -1,0 +1,14 @@
+[files]
+extend-exclude = [
+  "docs/DEV_PLAN.md",
+  "*.sql",
+  "*.svg",
+  "ui/src/lib/bindings/",
+  "crates/tori-core/proptest-regressions/",
+  "supply-chain/",
+]
+
+[default.extend-words]
+# Parts of words in tests: "caf\u{e9}" and the pattern "ab*ba".
+ba = "ba"
+caf = "caf"

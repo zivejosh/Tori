@@ -1,0 +1,95 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "src-tauri"]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Each version is declared once, here. Members say `name.workspace = true`.
+[workspace.dependencies]
+blake3 = { version = "1.8.9", default-features = false }
+clap = { version = "4.6.10", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
+dhat = "0.3.3"
+dirs = "7.0.0"
+divan = "0.1.21"
+dunce = "1.0.5"
+fail = "0.5.1"
+human-panic = { version = "2.0.9", default-features = false }
+infer = { version = "0.22.0", default-features = false, features = ["std"] }
+insta = { version = "1.49.0", default-features = false, features = ["yaml", "redactions"] }
+jiff = { version = "1.1.1", default-features = false, features = ["std", "tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo", "tzdb-concatenated"] }
+kamadak-exif = "0.6.2"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSWorkspace"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString"] }
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+proptest-state-machine = "0.9.0"
+rayon = "1.12.0"
+rusqlite = { version = "0.44.0", default-features = false, features = ["bundled", "cache"] }
+rustix = { version = "1.1.7", default-features = false, features = ["std", "fs"] }
+serde = { version = "1.0.230", default-features = false, features = ["std", "derive"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
+tauri = { version = "2.13.1", default-features = false, features = ["wry", "compression", "common-controls-v6", "dynamic-acl", "x11", "dbus"] }
+tauri-build = { version = "2", default-features = false }
+tempfile = "3.27.0"
+thiserror = { version = "2.0.24", default-features = false, features = ["std"] }
+toml = { version = "1.2.3", default-features = false, features = ["std", "serde", "parse"] }
+tori-core = { path = "crates/tori-core" }
+tori-fixtures = { path = "crates/tori-fixtures" }
+tori-sys = { path = "crates/tori-sys" }
+tracing = { version = "0.1.45", default-features = false, features = ["std", "attributes"] }
+tracing-appender = { version = "0.2.6", default-features = false }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["std", "fmt", "env-filter"] }
+ts-rs = { version = "12.0.1", default-features = false, features = ["serde-compat", "no-serde-warnings"] }
+unicode-normalization = { version = "0.1.26", default-features = false, features = ["std"] }
+windows-sys = "0.101.0"
+xattr = { version = "1.7.0", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid" # only crates/tori-sys, which has its own lint table, may use it
+unreachable_pub = "warn"
+
+# Levels are "warn" so that a local build is never blocked by style; CI adds
+# `-D warnings`. The denied ones guard people's files, so they always fail.
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+must_use_candidate = "allow"
+dbg_macro = "warn"
+disallowed_methods = "deny" # the list is in clippy.toml
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+todo = "deny"
+let_underscore_must_use = "deny"
+unused_result_ok = "deny"
+map_err_ignore = "deny"
+allow_attributes_without_reason = "deny"
+
+# Tauri's own size guidance. docs/PERFORMANCE.md has the numbers behind
+# opt-level. With "abort", Drop does not run after a panic, so recovery at
+# startup is what cleans up; see exec::recover.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[profile.profiling]
+inherits = "release"
+debug = "line-tables-only"
+strip = false
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2

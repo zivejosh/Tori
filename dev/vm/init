@@ -1,0 +1,36 @@
+#!/bin/sh
+# The first and only program in the test machine. dev/vm-test.sh starts it.
+mount -t devtmpfs dev /dev; mount -t proc proc /proc; mount -t tmpfs tmp /tmp
+export HOME=/root
+tori="tori-cli --data-dir /mnt/data"
+places() { (cd /mnt/files && find . -type f -exec md5sum {} + | sort); }
+hashes() { cut -c1-32 "$1" | sort; }
+
+case "$(cat /proc/cmdline)" in
+*phase=drives*)
+  for m in fat vfat exfat ntfs3; do insmod /mods/$m.ko; done
+  for drive in "vda vfat" "vdb exfat" "vdc ntfs3"; do
+    set -- $drive
+    echo "drive $2"
+    mount -t "$2" "/dev/$1" /mnt && TORI_DRIVE=/mnt it drives --ignored 2>&1 | grep 'test result'
+    umount /mnt
+  done ;;
+*phase=run*)
+  mount -t ext4 /dev/vda /mnt
+  tori-fixtures /mnt/files 6000
+  places > /mnt/before; sync
+  echo STARTED
+  $tori run /mnt/files --yes > /dev/null
+  $tori undo last > /dev/null
+  sleep 60 ;;
+*phase=check*)
+  mount -t ext4 /dev/vda /mnt
+  places > /tmp/now
+  hashes /tmp/now > /tmp/a; hashes /mnt/before > /tmp/b
+  cmp -s /tmp/a /tmp/b && echo "CONTENTS KEPT"
+  $tori undo last 2>&1 | grep -E 'back|no such run'
+  places > /tmp/now
+  cmp -s /tmp/now /mnt/before && echo "PLACES RESTORED"
+  umount /mnt ;;
+esac
+poweroff -f

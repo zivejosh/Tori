@@ -1,0 +1,17 @@
+name: Translation
+description: Tori in another language, or a better wording
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Which language?
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: What should change?
+      description: To translate all of it, copy ui/src/locales/en.json.
+    validations:
+      required: true

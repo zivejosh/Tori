@@ -1,0 +1,40 @@
+[package]
+name = "tori-sys"
+description = "The few operating-system calls Tori needs that std does not offer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[target."cfg(unix)".dependencies]
+rustix.workspace = true
+
+[target."cfg(windows)".dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_RestartManager", "Win32_System_Registry", "Win32_System_Threading", "Win32_Security", "Win32_System_IO"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# Not the workspace's table: `forbid(unsafe_code)` cannot be relaxed. Everything
+# else is as strict.
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unreachable_pub = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+must_use_candidate = "allow"
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+disallowed_methods = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+let_underscore_must_use = "deny"
+unused_result_ok = "deny"
+map_err_ignore = "deny"
+allow_attributes_without_reason = "deny"

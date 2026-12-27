@@ -1,0 +1,57 @@
+schema_version = 1
+id = "simple-by-type"
+name = "Simple by type"
+description = "One folder per kind of file. Good for anyone who wants it clean today."
+
+[[folder]]
+name = "Documents"
+to = "{documents}"
+otherwise = "Documents"
+when = { kind = ["document"] }
+
+[[folder]]
+name = "Images"
+to = "{pictures}"
+otherwise = "Images"
+when = { kind = ["image"] }
+
+[[folder]]
+name = "Videos"
+to = "{videos}"
+otherwise = "Videos"
+when = { kind = ["video"] }
+
+[[folder]]
+name = "Music"
+to = "{music}"
+otherwise = "Music"
+when = { kind = ["audio"] }
+
+[[folder]]
+name = "Archives"
+to = "{downloads}/Archives"
+otherwise = "Archives"
+when = { kind = ["archive"] }
+
+[[folder]]
+name = "Installers"
+to = "{downloads}/Installers"
+otherwise = "Installers"
+when = { kind = ["installer"] }
+
+[[folder]]
+name = "Other"
+to = "{downloads}/Other"
+otherwise = "Other"
+when = { kind = ["code", "other"] }
+
+[unsorted]
+to = "{downloads}/Unsorted"
+otherwise = "Unsorted"
+
+# Where a whole folder goes when nearly everything in it is one kind.
+[units]
+document = "Documents"
+image = "Images"
+video = "Videos"
+audio = "Music"

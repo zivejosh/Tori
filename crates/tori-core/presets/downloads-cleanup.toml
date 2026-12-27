@@ -1,0 +1,43 @@
+schema_version = 1
+id = "downloads-cleanup"
+name = "Downloads cleanup"
+description = "Sorts only your Downloads folder. Good for years of clutter."
+applies_to = ["downloads"]
+
+[[folder]]
+name = "Installers"
+to = "{downloads}/Installers"
+otherwise = "Installers"
+when = { kind = ["installer"] }
+
+[[folder]]
+name = "Archives"
+to = "{downloads}/Archives"
+otherwise = "Archives"
+when = { kind = ["archive"] }
+
+[[folder]]
+name = "Documents"
+to = "{downloads}/Documents"
+otherwise = "Documents"
+when = { kind = ["document"] }
+
+[[folder]]
+name = "Images"
+to = "{downloads}/Images"
+otherwise = "Images"
+when = { kind = ["image"] }
+
+[[folder]]
+name = "Older than 30 days - review"
+to = "{downloads}/Older than 30 days - review"
+otherwise = "Older than 30 days - review"
+when = { older_than_days = 30 }
+
+[unsorted]
+to = "{downloads}/Unsorted"
+otherwise = "Unsorted"
+
+[units]
+document = "Documents"
+image = "Images"

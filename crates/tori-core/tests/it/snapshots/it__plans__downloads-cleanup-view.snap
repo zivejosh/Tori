@@ -1,0 +1,244 @@
+---
+source: crates/tori-core/tests/it/plans.rs
+expression: "PlanView::new(&plan)"
+---
+id: "[id]"
+preset: downloads-cleanup
+total: 27
+renamed: 2
+alreadyInPlace: 0
+groups:
+  - to: Stuff to sort/Archives
+    rule: Archives
+    count: 2
+    bytes: 23
+    samples:
+      - backup.tar.gz
+      - photos.zip
+  - to: Stuff to sort/Documents
+    rule: Documents
+    count: 13
+    bytes: 136
+    samples:
+      - CON.txt
+      - scan.pdf
+      - Report.pdf
+      - Resume.pdf
+      - café.docx
+  - to: Stuff to sort/Images
+    rule: Images
+    count: 6
+    bytes: 81
+    samples:
+      - deep.jpg
+      - PHOTO.JPEG
+      - mystery
+      - photo.jpg
+      - 🎉 party 🎉.png
+  - to: Stuff to sort/Installers
+    rule: Installers
+    count: 1
+    bytes: 9
+    samples:
+      - setup.exe
+  - to: Stuff to sort/Unsorted
+    rule: Unsorted
+    count: 5
+    bytes: 38
+    samples:
+      - clip.mkv
+      - font.ttf
+      - notes
+      - script.py
+      - song.mp3
+sources:
+  - label: Stuff to sort
+    count: 25
+  - label: Stuff to sort/New folder
+    count: 1
+  - label: Stuff to sort/New folder/Untitled folder
+    count: 1
+flows:
+  - from: Stuff to sort
+    to: Stuff to sort/Archives
+    rule: Archives
+    count: 2
+  - from: Stuff to sort
+    to: Stuff to sort/Documents
+    rule: Documents
+    count: 12
+  - from: Stuff to sort
+    to: Stuff to sort/Images
+    rule: Images
+    count: 5
+  - from: Stuff to sort
+    to: Stuff to sort/Installers
+    rule: Installers
+    count: 1
+  - from: Stuff to sort
+    to: Stuff to sort/Unsorted
+    rule: Unsorted
+    count: 5
+  - from: Stuff to sort/New folder
+    to: Stuff to sort/Documents
+    rule: Documents
+    count: 1
+  - from: Stuff to sort/New folder/Untitled folder
+    to: Stuff to sort/Images
+    rule: Images
+    count: 1
+units:
+  - path: "[path]"
+    label: Stuff to sort/Biology 101
+    name: Biology 101
+    level: 4
+    signal:
+      code: userFolder
+    outcome:
+      code: moves
+      to: Stuff to sort/Documents
+    files: 2
+    inside:
+      - week 2.pdf
+      - week 1.pdf
+    moveId: 25
+  - path: "[path]"
+    label: Stuff to sort/Client work
+    name: Client work
+    level: 4
+    signal:
+      code: userFolder
+    outcome:
+      code: mixed
+    files: 2
+    inside:
+      - app
+      - brief.pdf
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Library.photoslibrary
+    name: Library.photoslibrary
+    level: 1
+    signal:
+      code: package
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - database
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Old Game
+    name: Old Game
+    level: 2
+    signal:
+      code: appInstall
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - engine.dll
+      - game.exe
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Recipe_files
+    name: Recipe_files
+    level: 3
+    signal:
+      code: savedPage
+      page: Recipe.html
+    outcome:
+      code: stays
+    files: 1
+    inside:
+      - style.css
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/Stuff
+    name: Stuff
+    level: 4
+    signal:
+      code: userFolder
+    outcome:
+      code: mixed
+    files: 2
+    inside:
+      - two.jpg
+      - one.pdf
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/cache
+    name: cache
+    level: 1
+    signal:
+      code: cache
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - CACHEDIR.TAG
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/env
+    name: env
+    level: 1
+    signal:
+      code: venv
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - pyvenv.cfg
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/my-site
+    name: my-site
+    level: 1
+    signal:
+      code: git
+    outcome:
+      code: stays
+    files: 0
+    inside:
+      - ".git"
+      - logo.png
+      - index.html
+    moveId: ~
+  - path: "[path]"
+    label: Stuff to sort/photos
+    name: photos
+    level: 3
+    signal:
+      code: archive
+      archive: photos.zip
+    outcome:
+      code: moves
+      to: Stuff to sort/Images
+    files: 2
+    inside:
+      - b.jpg
+      - a.jpg
+    moveId: 26
+skips:
+  - reason:
+      code: justChanged
+    count: 3
+    samples:
+      - just-saved.docx
+      - loop
+      - relative-link
+  - reason:
+      code: hidden
+    count: 1
+    samples:
+      - ".hidden"
+  - reason:
+      code: savedPage
+    count: 1
+    samples:
+      - Recipe.html
+  - reason:
+      code: downloading
+    count: 1
+    samples:
+      - movie.mp4.part
