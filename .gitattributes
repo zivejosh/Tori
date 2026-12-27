@@ -1,0 +1,5 @@
+# The same line endings everywhere. Git on Windows would otherwise change them,
+# and with them the presets built into the app and what the tests compare.
+* text=auto eol=lf
+# Inputs found by the fuzzer count byte for byte.
+fuzz/corpus/** -text
