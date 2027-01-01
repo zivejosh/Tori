@@ -43,3 +43,18 @@ impl Fs for Disk {
         self.open.borrow_mut().user_of(path, stat)
     }
 }
+
+#[cfg(all(test, unix))] // Windows has no call to sync a folder
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_real_disk_is_asked() {
+        let dir = tempfile::tempdir().unwrap();
+        let gone = Disk::default()
+            .sync_dir(&dir.path().join("gone"))
+            .unwrap_err();
+        assert_eq!(gone.kind(), io::ErrorKind::NotFound);
+        assert!(Disk::default().has_stable_ids(dir.path()));
+    }
+}

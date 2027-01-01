@@ -86,4 +86,40 @@ mod tests {
         write_keep_marker(dir.path()).unwrap();
         assert!(first_line_is(&marker, KEEP_SIGNATURE));
     }
+
+    #[test]
+    fn a_marker_that_cannot_be_written_is_an_error() {
+        let dir = tempfile::tempdir().unwrap();
+        assert!(write_keep_marker(&dir.path().join("gone")).is_err());
+    }
+
+    /// Runs itself again with a home of its own, to stay out of the real one.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_history_from_tidy_is_brought_over() {
+        const HOME: &str = "TORI_TEST_DATA_HOME";
+        if let Some(home) = std::env::var_os(HOME) {
+            let new = Path::new(&home).join("Tori");
+            assert_eq!(default_data_dir().unwrap(), new);
+            assert_eq!(std::fs::read(new.join("history.db")).unwrap(), b"old");
+            return;
+        }
+        let home = tempfile::tempdir().unwrap();
+        std::fs::create_dir(home.path().join("Tidy")).unwrap();
+        std::fs::write(home.path().join("Tidy/history.db"), "old").unwrap();
+        let again = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "exec::own_files::tests::the_history_from_tidy_is_brought_over",
+            ])
+            .env(HOME, home.path())
+            .env("XDG_DATA_HOME", home.path())
+            .output()
+            .unwrap();
+        assert!(again.status.success(), "{again:?}");
+        assert!(
+            home.path().join("Tori/history.db").exists(),
+            "it did not run"
+        );
+    }
 }

@@ -1,0 +1,13 @@
+# Changes that no test on the nightly Linux runner can notice. Anything else
+# that survives is a missing test, not a line to add here.
+exclude_re = [
+  # `platform::explain` gives the same reason for these errors anyway.
+  'delete match arm io::ErrorKind::(AlreadyExists|Unsupported) in move_one$',
+  # These only decide whether a line goes in the log.
+  'delete ! in recover$',
+  'replace != with == in default_data_dir$',
+  # Makes later queries faster; the answers are the same.
+  'replace <impl Drop for Journal>::drop with \(\)',
+  # Only a FAT or exFAT drive answers "false".
+  'replace <impl Fs for Disk>::has_stable_ids -> bool with true',
+]

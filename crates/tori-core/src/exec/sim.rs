@@ -444,3 +444,13 @@ fn a_file_is_known_by_its_id_or_by_size_and_time_where_ids_change() {
         assert_eq!(same_file(&fs, path, &was, &now), loose, "{was:?}");
     }
 }
+
+#[test]
+fn a_cancelled_run_leaves_nothing_pending() {
+    let mut b = bench();
+    let (control, bus) = (Control::default(), Bus::default());
+    control.cancel();
+    let outcome = execute(&b.fs, &mut b.journal, b.run, &items(), &control, &bus).unwrap();
+    assert!(outcome.cancelled);
+    assert!(b.journal.pending().unwrap().is_empty());
+}

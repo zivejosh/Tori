@@ -562,6 +562,7 @@ fn path_from(bytes: &[u8]) -> rusqlite::Result<PathBuf> {
 
 /// UTF-16 as Windows has it, low byte first.
 #[cfg(windows)]
+#[cfg_attr(unix, mutants::skip)] // not built where the mutants run
 fn path_bytes(path: &Path) -> Vec<u8> {
     use std::os::windows::ffi::OsStrExt;
     let wide = path.as_os_str().encode_wide();
@@ -569,6 +570,7 @@ fn path_bytes(path: &Path) -> Vec<u8> {
 }
 
 #[cfg(windows)]
+#[cfg_attr(unix, mutants::skip)] // not built where the mutants run
 fn path_from(bytes: &[u8]) -> rusqlite::Result<PathBuf> {
     use std::os::windows::ffi::OsStringExt;
     let (pairs, rest) = bytes.as_chunks::<2>();

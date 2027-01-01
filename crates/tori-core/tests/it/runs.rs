@@ -610,3 +610,24 @@ fn a_structure_people_make_themselves_sorts_and_undoes() {
     undo_all(&mut engine, run);
     assert_eq!(snapshot(&lab.root), before);
 }
+
+#[test]
+fn a_summary_counts_what_moved_and_what_was_skipped() {
+    let lab = Lab::new();
+    for name in ["a.pdf", "b.pdf", "c.pdf", "d.jpg"] {
+        put(&lab.root, name, name);
+    }
+    put(&lab.root, "Documents/a.pdf", "already there");
+    let mut engine = lab.engine();
+    let mut request = lab.request();
+    request.collision = Collision::Skip;
+    let plan = engine.preview(&request, Arc::default()).unwrap();
+    let (run, _) = go(&mut engine, &plan);
+    let summary = engine.run_summary(run).unwrap();
+    let folders = [("Documents", 2), ("Images", 1)];
+    assert_eq!(
+        summary.folders,
+        folders.map(|(name, count)| (format!("Stuff to sort/{name}"), count))
+    );
+    assert_eq!(summary.skips, [(SkipReason::NameTaken, 1)]);
+}
